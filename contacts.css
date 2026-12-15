@@ -60,10 +60,10 @@ body, html {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;   /* was: center */
     gap: 28px;
-    text-align: center;
-    padding: 20px;
+    text-align: left;          /* was: center */
+    padding: 20px 30px;        /* was: 20px, a bit more space on the left */
 }
 .contact-title {
     color: #bbbbbb;
