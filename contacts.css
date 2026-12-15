@@ -67,7 +67,7 @@ body, html {
 }
 .contact-title {
     color: #bbbbbb;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: normal;
     font-style: italic;
     margin-bottom: 12px;
@@ -80,7 +80,7 @@ body, html {
 }
 .social-link {
     color: white;
-    font-size: 25px;
+    font-size: 21px;
     text-decoration: none;
     position: relative;
     transition: color 0.3s ease;
