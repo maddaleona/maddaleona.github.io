@@ -21,9 +21,8 @@ body, html {
     max-width: 1200px;
     width: 100%;
     height: calc(100vh - 80px); /* Altezza totale meno navbar */
-    gap: 20px;
+    gap: 40px;
     padding: 20px;
-    margin: 0;
 }
 /* Colonna sinistra (testo) */
 .left-column {
@@ -34,17 +33,70 @@ body, html {
 }
 .text-box {
     width: 100%;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.text-box p {
+    margin-bottom: 6px;
 }
 .fake-title {
     color: #2C8C7C;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: bolder;
-    text-align: left;
+    line-height: 1.5;
+    margin-bottom: 14px !important;
 }
-.real-par {
+.section-title {
+    color: #2C8C7C;
+    font-weight: bold;
+}
+.projects {
+    list-style: none;
+    margin-bottom: 8px;
+}
+.projects li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+}
+.projects li::before {
+    content: '•';
+    color: #2C8C7C;
+    position: absolute;
+    left: 0;
+}
+.venue {
+    display: block;
+    color: #888888;
+    font-size: 13px;
+}
+.scholar {
+    margin-top: 14px;
+}
+/* Citazione finale: grigia come in Contacts */
+.quote {
+    color: #888888;
+    font-style: italic;
+    font-size: 12px;
+}
+/* Linee teal tra le sezioni */
+.divider {
+    border: none;
+    border-top: 1px solid #2C8C7C;
+    margin: 12px 0;
+}
+/* Link nel testo: bianchi, con una sottile sottolineatura teal */
+.text-link {
     color: white;
-    font-size: 15px;
-    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: rgba(44, 140, 124, 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+.text-link:hover {
+    color: #2C8C7C;
+    text-decoration-color: #2C8C7C;
 }
 /* Colonna destra (due immagini) */
 .right-column {
@@ -65,7 +117,6 @@ body, html {
     object-fit: cover;
     transition: transform 0.3s ease-in-out;
 }
-/* Effetto hover per l'immagine */
 .image-box:hover img {
     transform: scale(1.1);
 }
@@ -111,49 +162,29 @@ body, html {
 .navbar a:hover::after, .navbar .active::after {
     width: 100%;
 }
-/* Media Queries */
-/* Media Query per schermi tra 1024px e 767px */
+/* Tablet: hide the photos so the text still fits on one screen */
 @media (max-width: 1024px) {
+    .right-column {
+        display: none;
+    }
     .container {
-        flex-direction: column; /* Cambiato da grid-template-columns a flex-direction */
-        gap: 20px; /* Aggiunto gap per separare le colonne */
+        max-width: 760px;
     }
 }
-/* Media Query per schermi più piccoli di 767px */
+/* Phone: page scrolls */
 @media (max-width: 767px) {
     body, html {
         overflow-y: auto; /* Permette lo scroll su mobile */
     }
     .container {
-        flex-direction: column; /* Cambiato da grid-template-columns a flex-direction */
-        height: auto; /* Permette contenuto più alto su mobile */
+        height: auto;
+        padding-bottom: 300px; /* spazio per il menu */
+    }
+    .fake-title {
+        font-size: 16px;
     }
     .navbar ul {
         flex-direction: column;
         gap: 20px;
-    }
-    /* Riduci l'altezza delle immagini su mobile */
-    .image-box {
-        height: 250px; /* Altezza fissa su mobile */
-    }
-    /* Font più piccoli su mobile per il testo */
-    .fake-title {
-        font-size: 20px;
-    }
-    .real-par {
-        font-size: 13px;
-    }
-}
-/* Per schermi molto piccoli */
-@media (max-width: 480px) {
-    .image-box {
-        height: 200px; /* Ancora più piccole */
-    }
-    .fake-title {
-        font-size: 18px;
-    }
-    .real-par {
-        font-size: 12px;
-        line-height: 1.4;
     }
 }
