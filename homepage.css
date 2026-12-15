@@ -75,6 +75,11 @@ body, html {
 .block:hover img {
     transform: scale(1.1);
 }
+/* align left name*/
+.name-group {
+    text-align: left;
+}
+
 /* Colored Link */
 .link-hover {
     color: #2C8C7C;
