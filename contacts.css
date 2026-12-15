@@ -81,12 +81,15 @@ body, html {
 .social-link {
     color: white;
     font-size: 18px;
-    text-decoration: none;
-    position: relative;
-    transition: color 0.3s ease;
+    text-decoration: underline;
+    text-decoration-color: rgba(44, 140, 124, 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 .social-link:hover {
     color: #2C8C7C;
+    text-decoration-color: #2C8C7C;
 }
 /* same teal underline as the menu */
 .social-link::after {
